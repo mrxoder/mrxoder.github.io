@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xoder — Software Engineer &amp; Independent Security Researcher</title>
+<meta name="description" content="Open for bug bounty programs and for teams building ambitious, new-tech ideas.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Xoder — Open for bug bounty and ambitious teams">
+<meta property="og:description" content="Independent security researcher and software engineer. Open for bug bounty programs and teams with ambitious ideas.">
+<meta property="og:image" content="avatar.png">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #1c2434;
+    --text: #3b4658;
+    --muted: #6b7686;
+    --line: #e6eaf0;
+    --pill: #f1f4f8;
+    --dark: #151b2b;
+    --accent: #4d7ea8;
+    --danger-bg: #fff5f4;
+    --danger-line: #f6c9c6;
+    --danger: #b42318;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Inter", "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); line-height: 1.6; font-size: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #f3f6fa 55%, #ffffff 100%);
+    padding: 32px 20px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .card {
+    max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 22px;
+    box-shadow: 0 8px 40px rgba(28, 36, 52, .08); padding: 52px 56px 56px;
+  }
+
+  .hero { display: grid; grid-template-columns: 150px 1fr; gap: 40px; align-items: center; }
+  .avatar {
+    width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: #000;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .who a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
+  .who a:hover { color: var(--ink); }
+  .who svg { width: 14px; height: 14px; fill: currentColor; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); margin: 0 0 14px; max-width: 18em; }
+  .lead { margin: 0 0 22px; color: var(--muted); font-size: 18px; max-width: 36em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 15px; background: var(--dark); color: #fff; border: 1px solid var(--dark);
+  }
+  .btn:hover { background: #2b3550; }
+  .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); color: #2f5d83; }
+
+  .tabs { display: flex; gap: 8px; margin: 44px 0 28px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .tab {
+    font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--line);
+    background: var(--pill); color: var(--ink); border-radius: 999px; padding: 9px 20px;
+    transition: background .15s, color .15s;
+  }
+  .tab:hover { background: #e8edf3; }
+  .tab[aria-selected="true"] { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .panel[hidden] { display: none; }
+
+  h2 { font-size: 20px; color: var(--ink); margin: 0 0 6px; }
+  .sub { margin: 0 0 20px; color: var(--muted); }
+  .text { max-width: 44em; margin-bottom: 22px; }
+  .text p { margin: 0 0 12px; }
+  .text strong { color: var(--ink); }
+  .text h3 { font-size: 16px; color: var(--ink); margin: 20px 0 6px; }
+  .links { margin: 0; padding-left: 20px; }
+  .links li { margin-bottom: 6px; }
+  .links a { color: #2f5d83; text-underline-offset: 3px; }
+  .links a:hover { color: var(--ink); }
+  .text h3:first-child { margin-top: 0; }
+  .alert {
+    background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: 12px;
+    padding: 16px 18px; color: var(--danger); font-size: 14.5px;
+  }
+  .alert strong { display: block; margin-bottom: 2px; }
+  .alert p { margin: 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+
+  @media (max-width: 860px) {
+    .card { padding: 36px 28px 40px; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px 10px 32px; }
+    .card { padding: 28px 20px 32px; border-radius: 16px; }
+    .hero { grid-template-columns: 1fr; gap: 20px; text-align: center; justify-items: center; }
+    .avatar { width: 120px; height: 120px; }
+    .who, .actions { justify-content: center; }
+    .btn { width: 100%; text-align: center; }
+    .tabs { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="hero">
+    <span class="avatar"><img src="avatar.png" alt="Xoder avatar"></span>
+    <div>
+      <div class="who">
+        <b>Xoder</b><span>Software Engineer &amp; Independent Security Researcher</span>
+        <a href="https://github.com/mrxoder" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          github.com/mrxoder
+        </a>
+      </div>
+      <h1>Open for bug bounty, or to join a team with ambitious ideas.</h1>
+      <p class="lead">I hunt web vulnerabilities and build new-tech products. Invite me to a program or tell me about your idea.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:ramanantoaninatsilavina@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/ramanantoanina-tsilavina-tiavintsoa-7277a6443" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="What I offer">
+    <button class="tab" role="tab" id="tab-hunter" aria-controls="panel-hunter" aria-selected="true">🐞 Bug Hunter</button>
+    <button class="tab" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false">🚀 Join a team</button>
+  </div>
+
+  <section class="panel" id="panel-hunter" role="tabpanel" aria-labelledby="tab-hunter">
+    <h2>Bug bounty and security testing</h2>
+    <p class="sub">Invitations to private or public programs are welcome; the program’s rules apply.</p>
+    <div class="text">
+      <h3>What is bug bounty?</h3>
+      <p>Every web app or API can contain mistakes that attackers could abuse, for example reading other users’ data or doing actions they should not be allowed to do. These mistakes are called vulnerabilities. In a bug bounty, you invite an independent security researcher like me to look for them before real attackers do, and you reward the researcher for each valid bug found.</p>
+      <h3>How it works with me</h3>
+      <p><strong>Paid per valid bug.</strong> I search for vulnerabilities in your web app or API, and you pay for each bug that is confirmed as valid. When I find one, I send a report to your email with the steps to reproduce it, its impact, and how to fix it.</p>
+      <p>It works best if you deploy a demo version of your app, a copy with test data instead of real users’ data, and prepare it for testing. You are responsible for this preparation: the demo app, the test accounts if needed, and what I am allowed to test.</p>
+      <h3>Targets</h3>
+      <p>Web apps and APIs.</p>
+      <h3>Understand how it works and what a bug is worth</h3>
+      <p>The amount paid for a bug usually depends on its severity: a critical bug that exposes users’ data is worth much more than a low-risk one. These pages explain the process and how bugs are rated and priced.</p>
+      <ul class="links">
+        <li><a href="https://www.hackerone.com/blog/what-are-bug-bounties-and-how-do-they-work" target="_blank" rel="noopener">HackerOne: What are bug bounties and how do they work?</a></li>
+        <li><a href="https://bugcrowd.com/vulnerability-rating-taxonomy" target="_blank" rel="noopener">Bugcrowd: Vulnerability Rating Taxonomy (how bugs are rated, from critical to informational)</a></li>
+        <li><a href="https://www.bugcrowd.com/wp-content/uploads/2023/12/bugcrowd-whats-a-bug-worth.pdf" target="_blank" rel="noopener">Bugcrowd: What’s a bug worth? (guide to reward ranges, PDF)</a></li>
+      </ul>
+    </div>
+    <div class="alert" role="note">
+      <strong>⚠ Ownership verification is mandatory</strong>
+      <p>To avoid scams or illegal requests, you must prove that you own or are authorized to test the target. Ownership verification will happen before any testing starts.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+    <h2>Join a team as a co-founder</h2>
+    <div class="text">
+      <p>I’m interested in joining a team that has an idea for a startup, as a co-founder. I like ambitious projects built on new technology, and I want to build something long term, from the first prototype to a real product.</p>
+      <p>I’m not interested in teams for competitions. I don’t join teams for hackathons or contests, even when I’m invited.</p>
+      <p>If that sounds like your project, send me a short message with your idea, the stage it is at, and the kind of co-founder you are looking for.</p>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year">2026</span> Xoder</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab");
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === "tab-" + id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { show(t.id.replace("tab-", "")); });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
